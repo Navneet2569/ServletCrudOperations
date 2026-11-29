@@ -1,5 +1,7 @@
 package com.example.ServletCrudOperations.servlet;
 
+import java.util.List;
+
 import com.example.ServletCrudOperations.model.User;
 import com.example.ServletCrudOperations.service.UserService;
 
@@ -33,7 +35,23 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    public void doGet(HttpServletRequest httpServletRequest, HttpServletResponse hhtServletResponse) {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) {
+        String idParam = request.getParameter("id");
+
+        if (idParam == null) {
+            List<User> users = userService.getAllUsers();
+            // return all students
+        }
+        Integer id = Integer.parseInt(idParam);
+
+        User user = userService.getUserById(id);
+
+        if (user == null) {
+            // return 404
+        }
+
+        // return json user
+
     }
 
     @Override
