@@ -58,6 +58,7 @@ public class UserServlet extends HttpServlet {
             response.setStatus(404);
             response.setContentType("application/json");
             response.getWriter().write("{\"error\": \"User not found\"}");
+            return;
         }
 
         response.setStatus(200);
@@ -92,6 +93,9 @@ public class UserServlet extends HttpServlet {
             response.getWriter().write("{\"error\": \"Missing required fields\"}");
             return;
         }
+        user.setName(name);
+        user.setEmail(email);
+        user.setMobile(mobile);
         User updatedUser = userService.updateUser(user);
 
         response.setStatus(200);
