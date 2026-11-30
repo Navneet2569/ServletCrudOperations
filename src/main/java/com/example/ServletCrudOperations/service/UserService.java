@@ -27,4 +27,12 @@ public class UserService {
         return (List<User>) userDB.values();
     }
 
+    public User updateUser(User user) {
+        userDB.put(user.getId(), user);
+        return user;
+    }
+
+    public void deleteUser(Integer id) {
+        userDB.remove(id);
+    }
 }

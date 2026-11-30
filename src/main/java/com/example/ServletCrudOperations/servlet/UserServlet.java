@@ -67,11 +67,59 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    public void doPut(HttpServletRequest httpServletRequest, HttpServletResponse hhtServletResponse) {
+    public void doPut(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String idParam = request.getParameter("id");
+        if (idParam == null) {
+            response.setStatus(400);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Missing required fields\"}");
+            return;
+        }
+        Integer id = Integer.parseInt(idParam);
+        User user = userService.getUserById(id);
+        if (user == null) {
+            response.setStatus(404);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"User not found\"}");
+            return;
+        }
+        String name = request.getParameter("name");
+        String email = request.getParameter("email");
+        String mobile = request.getParameter("mobile");
+        if (name == null || email == null || mobile == null) {
+            response.setStatus(400);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Missing required fields\"}");
+            return;
+        }
+        User updatedUser = userService.updateUser(user);
+
+        response.setStatus(200);
+        response.setContentType("application/json");
+        response.getWriter().write(userToJson(updatedUser));
     }
 
     @Override
-    public void doDelete(HttpServletRequest httpServletRequest, HttpServletResponse hhtServletResponse) {
+    public void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String idParam = request.getParameter("id");
+        if (idParam == null) {
+            response.setStatus(400);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Missing required fields\"}");
+            return;
+        }
+        Integer id = Integer.parseInt(idParam);
+        User user = userService.getUserById(id);
+        if (user == null) {
+            response.setStatus(404);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"User not found\"}");
+            return;
+        }
+        userService.deleteUser(id);
+        response.setStatus(200);
+        response.setContentType("application/json");
+        response.getWriter().write("{\"error\": \"User deleted successfully\"}");
     }
 
     private String userToJson(User user) {
