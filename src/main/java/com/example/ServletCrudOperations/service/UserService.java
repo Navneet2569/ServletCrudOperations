@@ -1,5 +1,6 @@
 package com.example.ServletCrudOperations.service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,11 @@ public class UserService {
     }
 
     public List<User> getAllUsers() {
-        return (List<User>) userDB.values();
+        List<User> users = new ArrayList<>();
+        for (User user : userDB.values()) {
+            users.add(user);
+        }
+        return users;
     }
 
     public User updateUser(User user) {

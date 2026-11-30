@@ -26,4 +26,8 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <finalName>ServletCrudOperations</finalName>
+    </build>
+
 </project>
