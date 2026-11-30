@@ -35,7 +35,7 @@ public class UserServlet extends HttpServlet {
 
         response.setStatus(201);
         response.setContentType("application/json");
-        response.getWriter().write("{\"error\": \"User created successfully\"}");
+        response.getWriter().write("{\"message\": \"User created successfully\"}");
 
     }
 
@@ -123,7 +123,7 @@ public class UserServlet extends HttpServlet {
         userService.deleteUser(id);
         response.setStatus(200);
         response.setContentType("application/json");
-        response.getWriter().write("{\"error\": \"User deleted successfully\"}");
+        response.getWriter().write("{\"message\": \"User deleted successfully\"}");
     }
 
     private String userToJson(User user) {
