@@ -1,5 +1,6 @@
 package com.example.ServletCrudOperations.servlet;
 
+import java.io.IOException;
 import java.util.List;
 
 import com.example.ServletCrudOperations.model.User;
@@ -16,41 +17,52 @@ public class UserServlet extends HttpServlet {
     private UserService userService = new UserService();
 
     @Override
-    public void doPost(HttpServletRequest request, HttpServletResponse response) {
+    public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         Integer id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
         String email = request.getParameter("email");
         String mobile = request.getParameter("mobile");
 
         if (id == null || name == null || email == null || mobile == null) {
-            // return 404
+            response.setStatus(400);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Missing required fields\"}");
         }
 
         User user = new User(id, name, email, mobile);
 
         User createdUser = userService.createUser(user);
 
-        // return json user
+        response.setStatus(201);
+        response.setContentType("application/json");
+        response.getWriter().write("{\"error\": \"User created successfully\"}");
 
     }
 
     @Override
-    public void doGet(HttpServletRequest request, HttpServletResponse response) {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String idParam = request.getParameter("id");
 
         if (idParam == null) {
             List<User> users = userService.getAllUsers();
-            // return all students
+            response.setStatus(200);
+            response.setContentType("application/json");
+            response.getWriter().write(usersToJson(users));
+            return;
         }
         Integer id = Integer.parseInt(idParam);
 
         User user = userService.getUserById(id);
 
         if (user == null) {
-            // return 404
+            response.setStatus(404);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"User not found\"}");
         }
 
-        // return json user
+        response.setStatus(200);
+        response.setContentType("application/json");
+        response.getWriter().write(userToJson(user));
 
     }
 
@@ -60,5 +72,23 @@ public class UserServlet extends HttpServlet {
 
     @Override
     public void doDelete(HttpServletRequest httpServletRequest, HttpServletResponse hhtServletResponse) {
+    }
+
+    private String userToJson(User user) {
+        return "{\"id\":" + user.getId() +
+                ",\"name\":\"" + user.getName() +
+                "\",\"email\":\"" + user.getEmail() +
+                "\",\"mobile\":\"" + user.getMobile() + "\"}";
+    }
+
+    private String usersToJson(List<User> users) {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("[");
+        for (User user : users) {
+            stringBuilder.append(userToJson(user));
+            stringBuilder.append(",");
+        }
+        stringBuilder.append("]");
+        return stringBuilder.toString();
     }
 }
