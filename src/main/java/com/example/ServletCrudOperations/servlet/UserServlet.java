@@ -31,7 +31,7 @@ public class UserServlet extends HttpServlet {
 
         User user = new User(id, name, email, mobile);
 
-        User createdUser = userService.createUser(user);
+        userService.createUser(user);
 
         response.setStatus(201);
         response.setContentType("application/json");
